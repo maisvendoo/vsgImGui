@@ -242,10 +242,8 @@ void SendEventsToImGui::apply(vsg::KeyPressEvent& keyPress)
     ImGuiIO& io = ImGui::GetIO();
 
     // We should always pass the event to ImGui
-    _updateModifier(io, keyPress.keyModifier, true);
-    vsg::KeySymbol key = keyPress.keyBase;
-    if (keyPress.keyModified >= vsg::KEY_KP_0 && keyPress.keyModified <= vsg::KEY_KP_9) key = keyPress.keyModified;
-    auto itr = _vsg2imgui.find(key);
+    _updateModifier(io, keyPress.keyModifier, true);    
+    auto itr = _vsg2imgui.find(keyPress.keyBase);
     auto imguiKey = ImGuiKey_None;
     if (itr != _vsg2imgui.end())
     {
@@ -275,11 +273,8 @@ void SendEventsToImGui::apply(vsg::KeyReleaseEvent& keyRelease)
     ImGuiIO& io = ImGui::GetIO();
 
     // We should always pass the event to ImGui
-    _updateModifier(io, keyRelease.keyModifier, false);
-    vsg::KeySymbol key = keyRelease.keyBase;
-    if (keyRelease.keyModified >= vsg::KEY_KP_0 && keyRelease.keyModified <= vsg::KEY_KP_9) key = keyRelease.keyModified;
-    auto itr = _vsg2imgui.find(key);
-
+    _updateModifier(io, keyRelease.keyModifier, false);    
+    auto itr = _vsg2imgui.find(keyRelease.keyBase);
     auto imguiKey = ImGuiKey_None;
     if (itr != _vsg2imgui.end())
     {
